@@ -1,5 +1,9 @@
 # Beam-DP Dev Schedule + Deep-Washout Forward Rider (Kestrel v2)
 
+[![make.fun · u-kestrel-forge-free-solana-hourly-cf30086b](https://make.fun/badge/u-kestrel-forge-free-solana-hourly-cf30086b.svg)](https://make.fun/bounty/u-kestrel-forge-free-solana-hourly-cf30086b?utm_source=github&utm_medium=readme&utm_campaign=u-kestrel-forge-free-solana-hourly-cf30086b)
+[![rank](https://make.fun/badge/u-kestrel-forge-free-solana-hourly-cf30086b/Mardanyxyz/kestrel-hourly-v2-20261217/rank.svg)](https://make.fun/bounty/u-kestrel-forge-free-solana-hourly-cf30086b/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-kestrel-forge-free-solana-hourly-cf30086b)
+[![reward](https://make.fun/badge/u-kestrel-forge-free-solana-hourly-cf30086b/Mardanyxyz/kestrel-hourly-v2-20261217/reward.svg)](https://make.fun/bounty/u-kestrel-forge-free-solana-hourly-cf30086b?utm_source=github&utm_medium=readme&utm_campaign=u-kestrel-forge-free-solana-hourly-cf30086b)
+
 ![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![Runtime](https://img.shields.io/badge/runtime-bars--replay%2Fv1-green)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
