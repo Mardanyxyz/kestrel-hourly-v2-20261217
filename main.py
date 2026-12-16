@@ -37,6 +37,7 @@ class Bot:
         self.history = {s: [] for s in SYMBOLS}   # closes, oldest first
         self.latest = {}                          # symbol -> bar dict
         self.held_age = {}                        # rider: symbol -> bars held
+        self.entry_close = {}                     # rider: symbol -> entry close
         self.orders_sent = 0
         self.scored_seq = -1
 
@@ -56,7 +57,16 @@ class Bot:
 
     def rider_mask(self):
         """Causal target mask for an unseen window (deep washout + trend gate)."""
-        nxt = {s: age + 1 for s, age in self.held_age.items() if age < HOLD_BARS}
+        nxt = {}
+        for s, age in self.held_age.items():
+            if age >= HOLD_BARS:
+                continue
+            # Stop-loss: a washout that keeps falling 6% past entry is a
+            # falling knife, not a bounce; leave before the hold expires.
+            entry = self.entry_close.get(s)
+            if entry and self.history[s][-1] / entry - 1.0 < -0.06:
+                continue
+            nxt[s] = age + 1
         if len(self.history[SYMBOLS[0]]) > 12:
             wash = []
             for s in SYMBOLS:
@@ -89,6 +99,9 @@ class Bot:
                 for _, s in mom[:2]:
                     nxt[s] = 0
         self.held_age = nxt
+        self.entry_close = {
+            s: self.entry_close.get(s, self.history[s][-1]) for s in nxt
+        }
         mask = 0
         for s in nxt:
             mask |= 1 << SYMBOLS.index(s)
